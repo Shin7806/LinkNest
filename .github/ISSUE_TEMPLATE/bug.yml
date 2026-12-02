@@ -1,0 +1,30 @@
+name: Something isn't working
+description: Report a problem
+body:
+  - type: markdown
+    attributes:
+      value: Please don't attach a backup file or paste private links. Backups contain your whole library.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it happen
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Video source, if it matters
+      options: [Not about a video, YouTube, Vimeo, Direct file or stream, Google Drive, Instagram, TikTok, X, Other]

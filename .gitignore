@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.sites-runtime/
+.env*
+!.env.example
+*.zip
+*.log
+*.tsbuildinfo
+.claude/
+*-backup-*.json
+*-bookmarks-*.html
+*-recovered-*.json
+.openai/
+media/source/.work/

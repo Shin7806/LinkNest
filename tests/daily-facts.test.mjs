@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DAILY_FACTS,dailyFact,greeting} from '../src/daily-facts.mjs';
+const memory=()=>{const map=new Map();return {getItem:key=>map.get(key)||null,setItem:(key,value)=>map.set(key,value)}};
+test('100 unique daily facts persist across refreshes and advance once on a new local day',()=>{assert.equal(DAILY_FACTS.length,100);assert.equal(new Set(DAILY_FACTS).size,100);const storage=memory();assert.equal(dailyFact(storage,new Date(2026,1,1,1)),DAILY_FACTS[0]);assert.equal(dailyFact(storage,new Date(2026,1,1,23)),DAILY_FACTS[0]);assert.equal(dailyFact(storage,new Date(2026,1,3,1)),DAILY_FACTS[1]);assert.equal(dailyFact(storage,new Date(2026,1,3,20)),DAILY_FACTS[1]);});
+test('daily facts repeat only after the whole collection and tolerate unavailable storage',()=>{const storage=memory();for(let day=0;day<=100;day++)assert.equal(dailyFact(storage,new Date(2026,0,1+day)),DAILY_FACTS[day%100]);assert.doesNotThrow(()=>dailyFact({getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}}));assert.equal(greeting(7),'Good morning');assert.equal(greeting(12),'Good afternoon');assert.equal(greeting(18),'Good evening');});

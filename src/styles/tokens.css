@@ -1,0 +1,262 @@
+:root {
+  color-scheme: dark;
+  --on-accent: #21170c;
+  --bg: #101110;
+  --sidebar: #151614;
+  --surface: #191b18;
+  --surface-raised: #22241f;
+  --field: #11130f;
+  --card: #25291f;
+  --border: #282b25;
+  --border-bright: #3a3f33;
+  --hover: #252922;
+  --text: #eaece4;
+  --muted: #9a9f91;
+  --dim: #9a9f91;
+  --orange: #d78b45;
+  --orange-hover: #e69c57;
+  --selected: #d78b4510;
+  --avatar: #2e3024;
+  --error: #e5a08b;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --on-accent: #ffffff;
+  --bg: #f5f4ef;
+  --sidebar: #eeeee6;
+  --surface: #fffef9;
+  --surface-raised: #fffef9;
+  --field: #f5f4ee;
+  --card: #e1e1d4;
+  --border: #e0e1d6;
+  --border-bright: #c8ccba;
+  --hover: #e7e9de;
+  --text: #292d23;
+  --muted: #656d5d;
+  --dim: #656d5d;
+  --orange: #bd6d25;
+  --orange-hover: #d38239;
+  --selected: #bd6d2511;
+  --avatar: #e1e2d3;
+  --error: #a54330;
+}
+
+/* Curated atmospheres: subdued neutrals follow the selected accent. */
+html[data-accent="amber"] {
+  --orange: #d78b45;
+  --text: #e6e9ef;
+  --muted: #a0a5af;
+  --dim: #a0a5af;
+  --orange-hover: color-mix(in srgb, #d78b45, white 12%);
+  --selected: color-mix(in srgb, #d78b45 10%, transparent);
+  --bg: #100f0e;
+  --sidebar: #161513;
+  --surface: #1c1a17;
+  --surface-raised: #24211e;
+  --field: #100f0e;
+  --card: #272420;
+  --border: #2f2c27;
+  --border-bright: #433e37;
+  --hover: #272420;
+  --avatar: #342e27;
+}
+html[data-theme="light"][data-accent="amber"] {
+  --orange: #8e5f29;
+  --orange-hover: #815522;
+  --bg: #f6f5f3;
+  --sidebar: #f0edea;
+  --surface: #fdfcfc;
+  --surface-raised: #fdfcfc;
+  --field: #f6f5f3;
+  --card: #e7e3de;
+  --border: #e0dcd7;
+  --border-bright: #c9c0b6;
+  --hover: #ece8e4;
+  --avatar: #e7e1da;
+  --text: #24272d;
+  --muted: #5f6671;
+  --dim: #5f6671;
+}
+html[data-accent="blue"] {
+  --orange: #77a6ee;
+  --text: #e6e9ef;
+  --muted: #a0a5af;
+  --dim: #a0a5af;
+  --orange-hover: color-mix(in srgb, #77a6ee, white 12%);
+  --selected: color-mix(in srgb, #77a6ee 10%, transparent);
+  --bg: #0e0f10;
+  --sidebar: #131416;
+  --surface: #17191c;
+  --surface-raised: #1e2124;
+  --field: #0e0f10;
+  --card: #202327;
+  --border: #272b2f;
+  --border-bright: #373c43;
+  --hover: #202327;
+  --avatar: #272d34;
+}
+html[data-theme="light"][data-accent="blue"] {
+  --orange: #29528e;
+  --orange-hover: #24497f;
+  --bg: #f3f4f6;
+  --sidebar: #eaedf0;
+  --surface: #fcfcfd;
+  --surface-raised: #fcfcfd;
+  --field: #f3f5f6;
+  --card: #dee2e7;
+  --border: #d7dae0;
+  --border-bright: #b6bdc9;
+  --hover: #e4e7ec;
+  --avatar: #dadfe7;
+  --text: #24272d;
+  --muted: #5f6671;
+  --dim: #5f6671;
+}
+html[data-accent="teal"] {
+  --orange: #68b6aa;
+  --text: #e6e9ef;
+  --muted: #a0a5af;
+  --dim: #a0a5af;
+  --orange-hover: color-mix(in srgb, #68b6aa, white 12%);
+  --selected: color-mix(in srgb, #68b6aa 10%, transparent);
+  --bg: #0e1010;
+  --sidebar: #131615;
+  --surface: #171c1b;
+  --surface-raised: #1e2423;
+  --field: #0e1010;
+  --card: #202726;
+  --border: #272f2e;
+  --border-bright: #374341;
+  --hover: #202726;
+  --avatar: #273432;
+}
+html[data-theme="light"][data-accent="teal"] {
+  --orange: #23796b;
+  --orange-hover: #206f62;
+  --bg: #f3f6f6;
+  --sidebar: #eaf0ef;
+  --surface: #fcfdfd;
+  --surface-raised: #fcfdfd;
+  --field: #f3f6f6;
+  --card: #dee7e6;
+  --border: #d7e0de;
+  --border-bright: #b6c9c6;
+  --hover: #e4eceb;
+  --avatar: #dae7e4;
+  --text: #24272d;
+  --muted: #5f6671;
+  --dim: #5f6671;
+}
+html[data-accent="violet"] {
+  --orange: #ad93e6;
+  --text: #e6e9ef;
+  --muted: #a0a5af;
+  --dim: #a0a5af;
+  --orange-hover: color-mix(in srgb, #ad93e6, white 12%);
+  --selected: color-mix(in srgb, #ad93e6 10%, transparent);
+  --bg: #0f0e10;
+  --sidebar: #141316;
+  --surface: #19171c;
+  --surface-raised: #211e24;
+  --field: #0f0e10;
+  --card: #232027;
+  --border: #2b272f;
+  --border-bright: #3c3743;
+  --hover: #232027;
+  --avatar: #2d2734;
+}
+html[data-theme="light"][data-accent="violet"] {
+  --orange: #53298e;
+  --orange-hover: #48247c;
+  --bg: #f5f3f6;
+  --sidebar: #edeaf0;
+  --surface: #fcfcfd;
+  --surface-raised: #fcfcfd;
+  --field: #f5f3f6;
+  --card: #e2dee7;
+  --border: #dbd7e0;
+  --border-bright: #beb6c9;
+  --hover: #e7e4ec;
+  --avatar: #dfdae7;
+  --text: #24272d;
+  --muted: #5f6671;
+  --dim: #5f6671;
+}
+html[data-accent="rose"] {
+  --orange: #d98ca5;
+  --text: #e6e9ef;
+  --muted: #a0a5af;
+  --dim: #a0a5af;
+  --orange-hover: color-mix(in srgb, #d98ca5, white 12%);
+  --selected: color-mix(in srgb, #d98ca5 10%, transparent);
+  --bg: #100e0f;
+  --sidebar: #161314;
+  --surface: #1c1719;
+  --surface-raised: #241e20;
+  --field: #100e0f;
+  --card: #272023;
+  --border: #2f272a;
+  --border-bright: #43373c;
+  --hover: #272023;
+  --avatar: #34272c;
+}
+html[data-theme="light"][data-accent="rose"] {
+  --orange: #8e294e;
+  --orange-hover: #7e2444;
+  --bg: #f6f3f4;
+  --sidebar: #f0eaec;
+  --surface: #fdfcfc;
+  --surface-raised: #fdfcfc;
+  --field: #f6f3f4;
+  --card: #e7dee2;
+  --border: #e0d7da;
+  --border-bright: #c9b6bd;
+  --hover: #ece4e7;
+  --avatar: #e7dadf;
+  --text: #24272d;
+  --muted: #5f6671;
+  --dim: #5f6671;
+}
+html[data-accent="slate"] {
+  --orange: #a4b1c3;
+  --text: #e6e9ef;
+  --muted: #a0a5af;
+  --dim: #a0a5af;
+  --orange-hover: color-mix(in srgb, #a4b1c3, white 12%);
+  --selected: color-mix(in srgb, #a4b1c3 10%, transparent);
+  --bg: #0e0f10;
+  --sidebar: #131416;
+  --surface: #17191c;
+  --surface-raised: #1e2124;
+  --field: #0e0f10;
+  --card: #202327;
+  --border: #272b2f;
+  --border-bright: #373c43;
+  --hover: #202327;
+  --avatar: #272d34;
+}
+html[data-theme="light"][data-accent="slate"] {
+  --orange: #325585;
+  --orange-hover: #2c4b76;
+  --bg: #f3f5f6;
+  --sidebar: #eaedf0;
+  --surface: #fcfcfd;
+  --surface-raised: #fcfcfd;
+  --field: #f3f5f6;
+  --card: #dee2e7;
+  --border: #d7dbe0;
+  --border-bright: #b6bec9;
+  --hover: #e4e7ec;
+  --avatar: #dadfe7;
+  --text: #24272d;
+  --muted: #5f6671;
+  --dim: #5f6671;
+}
+
+/* Custom accents reuse the neutral atmosphere; their ink is computed for contrast. */
+html[data-accent="custom"] {
+  --orange: var(--custom-color);
+  --orange-hover: var(--custom-color);
+  --on-accent: var(--custom-ink);
+  --selected: color-mix(in srgb, var(--custom-color) 12%, transparent);
+}

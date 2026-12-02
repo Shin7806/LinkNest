@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<style>
+@font-face { font-family: Instrument; src: url("/instrument-sans-latin-wght-normal.woff2"); font-weight: 400 700 }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: #1b1815; font-family: Instrument, sans-serif; -webkit-font-smoothing: antialiased }
+body.light { background: #e9e4dc }
+#world { position: absolute; transform-origin: 0 0 }
+#window { overflow: hidden; border-radius: 16px; background: #100f0e; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 40px 110px rgb(0 0 0 / .5) }
+body.light #window { box-shadow: 0 0 0 1px rgb(40 30 15 / .1), 0 40px 100px rgb(70 50 25 / .2) }
+iframe { display: block; border: 0; width: 100%; height: 100% }
+#line { position: absolute; left: 0; width: 100%; top: -116px; text-align: center; font-size: 62px; line-height: 1; font-weight: 600; letter-spacing: -.035em; color: #f4efe6; white-space: nowrap }
+#cursor, #veil { pointer-events: none }
+#cursor { position: fixed; z-index: 9; left: 0; top: 0; width: 34px; transform-origin: 6px 4px; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .45)) }
+#veil { position: fixed; inset: 0; z-index: 10; background: #100f0e; opacity: 0 }
+#card { position: fixed; inset: 0; z-index: 8; display: none; place-items: center; background: #100f0e; color: #f7ecdb }
+#card div { display: flex; align-items: center; gap: 44px }
+#card img { width: 220px }
+#card span { display: block; overflow: hidden; font-size: 148px; line-height: 1.2; letter-spacing: -.045em; white-space: nowrap }
+#card b { font-weight: 700 }
+#card p { position: absolute; left: 0; right: 0; top: 67%; text-align: center; font-size: 38px; letter-spacing: -.015em; color: #b7ada0 }
+</style>
+<div id="world"><div id="line"></div><div id="window"><iframe id="app"></iframe></div></div>
+<svg id="cursor" viewBox="0 0 34 34" opacity="0"><path d="M6 4v22.5l5.9-5.4 3.8 8.6 4.1-1.8-3.8-8.5h8z" fill="#fff" stroke="#141210" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div id="veil"></div><div id="card"><div><img src="/linknest-icon-1024.png" alt=""><span>Link<b>Nest</b></span></div><p></p></div>
+<script>
+const $ = (s) => document.querySelector(s), app = $("#app"), seen = new WeakMap();
+window.stage = {
+  open(url, w, h) { Object.assign($("#window").style, { width: w + "px", height: h + "px" }); $("#world").style.width = w + "px"; return new Promise((r) => { app.onload = r; app.src = url; }); },
+  find(selector, text) { const e = [...app.contentDocument.querySelectorAll(selector)].find((n) => n.getClientRects().length && (!text || n.textContent.includes(text))); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; },
+  async draw({ cam, x, y, press, pointer, veil, scroll, text, show, now, dt }) {
+    $("#world").style.transform = `translate(${innerWidth / 2}px,${innerHeight / 2}px) scale(${cam.z}) translate(${-cam.x}px,${-cam.y}px)`;
+    const c = $("#cursor"); c.style.transform = `translate(${x - 6}px,${y - 4}px) scale(${1.15 - press * 0.16})`; c.style.opacity = pointer;
+    $("#veil").style.opacity = veil; const l = $("#line"); l.textContent = text; l.style.opacity = show; l.style.transform = `translateY(${(1 - show) * 26}px)`;
+    if (Math.abs(app.contentWindow.scrollY - scroll) > 0.4) app.contentWindow.scrollTo({ top: scroll, behavior: "instant" });
+    for (const a of app.contentDocument.getAnimations()) {
+      if (!seen.has(a)) { a.pause(); seen.set(a, now); }
+      const at = (now - seen.get(a)) * 1000, end = Number(a.effect?.getComputedTiming().endTime ?? 0);
+      if (Number.isFinite(end) && at >= end) { try { a.finish(); } catch {} } else a.currentTime = at;
+    }
+    await Promise.all([...app.contentDocument.querySelectorAll("video")].filter((v) => v.__on && v.readyState && Number.isFinite(v.duration)).map((v) => new Promise((r) => { const t = setTimeout(r, 3000); v.addEventListener("seeked", () => { clearTimeout(t); r(); }, { once: true }); v.currentTime = Math.min(v.duration - 0.05, v.currentTime + dt); })));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  },
+  card(o) {
+    $("#card").style.display = o ? "grid" : "none"; if (!o) return;
+    const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4), img = $("#card img"), name = $("#card span"), p = $("#card p"), row = $("#card div");
+    // The tile lands with a small swing, like the tag on its clip, then makes room for the name.
+    const land = ease(o.t / 0.8), swing = Math.exp(-3.2 * o.t) * Math.cos(o.t * 8.5) * -11, open = ease((o.t - 0.7) / 0.85), w = name.offsetWidth;
+    img.style.opacity = Math.min(1, o.t * 5); img.style.transform = `translateY(${(1 - land) * -70}px) rotate(${swing}deg) scale(${0.9 + 0.1 * land})`; img.style.transformOrigin = "60% 10%";
+    name.style.clipPath = `inset(0 ${(1 - open) * 100}% 0 0)`; name.style.transform = `translateX(${(1 - open) * -28}px)`; row.style.transform = `translate(${((w + 44) / 2) * (1 - open)}px, ${o.tagline ? -30 : 0}px)`;
+    const say = ease((o.t - 1.3) / 0.7); p.textContent = o.tagline; p.style.opacity = say; p.style.transform = `translateY(${(1 - say) * 16}px)`; $("#card").style.opacity = 1 - o.out;
+  },
+};
+</script></html>

@@ -1,0 +1,8 @@
+{
+  "name": "linknest-media",
+  "private": true,
+  "type": "module",
+  "description": "Makes the images and motion in ../. Not part of the app.",
+  "scripts": { "images": "node images.mjs", "motion": "node motion.mjs", "all": "npm run images && npm run motion" },
+  "dependencies": { "puppeteer-core": "^25.0.0", "sharp": "^0.35.5" }
+}

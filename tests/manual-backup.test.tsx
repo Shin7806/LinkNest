@@ -1,0 +1,52 @@
+import React from 'react';
+import { test, vi, afterEach, expect } from 'vitest';
+import { render, screen, cleanup, waitFor, act } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { emptyLibrary } from '../src/model.mjs';
+const api = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn(), connect: vi.fn(), toast: vi.fn(), session: { valid: true, clientId: 'test.apps.googleusercontent.com', token: 'token', scopes: ['https://www.googleapis.com/auth/drive.appdata'], account: { permissionId: 'account' } } }));
+vi.mock('../src/drive.mjs', () => ({ getDriveSession: () => api.session, getDriveConnectionHistory: () => true, subscribeDriveSession: () => () => { }, prepareDriveAuth: async () => { }, requestDriveToken: api.connect, disconnectDriveSession: vi.fn(), invalidateDriveSession: vi.fn(), DRIVE_READONLY_SCOPE: 'https://www.googleapis.com/auth/drive.readonly' }));
+vi.mock('../src/sync.mjs', async (original) => ({ ...await original<object>(), readCloudBackup: api.read, writeCloudBackup: api.write }));
+vi.mock('sonner', () => ({ toast: api.toast }));
+import { DriveConnectionPrompt } from '../src/DriveConnectionPrompt';
+import { SyncPanel } from '../src/SyncPanel';
+afterEach(() => { cleanup(); vi.clearAllMocks(); api.session.valid = true; });
+function setup() { const library = emptyLibrary(); library.settings.clientId = api.session.clientId; library.settings.driveAutoSave = true; let saved = library; const commit = vi.fn(async (change) => { saved = change(saved); return true; }); render(<SyncPanel library={library} commit={commit} tell={() => { }} onManage={() => { }}/>); return { commit, getSaved: () => saved }; }
+test('legacy auto preference never starts a cloud read or write on mount; backup needs a click', async () => {
+    api.read.mockResolvedValue(null);
+    api.write.mockResolvedValue({ hash: 'a'.repeat(64), library: emptyLibrary() });
+    const state = setup();
+    expect(api.read).not.toHaveBeenCalled();
+    expect(api.write).not.toHaveBeenCalled();
+    expect(screen.queryByText('Automatically save local changes')).toBeNull();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Back up now' }));
+    await waitFor(() => expect(api.write).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(state.commit).toHaveBeenCalled());
+    expect(state.getSaved().settings.lastBackupAt).toBeGreaterThan(0);
+    expect(state.getSaved().settings.driveAutoSave).toBe(false);
+});
+test('failed manual upload never records a successful backup', async () => {
+    api.read.mockResolvedValue(null);
+    api.write.mockRejectedValue(new Error('Upload failed'));
+    const state = setup();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Back up now' }));
+    await screen.findByRole('alert');
+    expect(state.commit).not.toHaveBeenCalled();
+    expect(state.getSaved().settings.lastBackupAt).toBeUndefined();
+});
+test('Reconnect authorizes directly and leaves the current page in place without a backup', async () => {
+    api.session.valid = false;
+    api.connect.mockImplementation(async () => { api.session.valid = true; return 'token'; });
+    const library = emptyLibrary();
+    library.settings.clientId = api.session.clientId;
+    const onBackup = vi.fn();
+    const page = window.location.href;
+    render(<DriveConnectionPrompt library={library} onBackup={onBackup}/>);
+    expect(api.toast.mock.calls[0][1].action.label).toBe('Reconnect');
+    await act(async () => { api.toast.mock.calls[0][1].action.onClick(); await Promise.resolve(); });
+    await waitFor(() => expect(api.connect).toHaveBeenCalledTimes(1));
+    expect(window.location.href).toBe(page);
+    expect(onBackup).not.toHaveBeenCalled();
+    expect(api.read).not.toHaveBeenCalled();
+    expect(api.write).not.toHaveBeenCalled();
+    expect(api.toast.mock.calls.some(call => call[0] === 'Google Drive connected. No backup has been made.')).toBe(true);
+});
