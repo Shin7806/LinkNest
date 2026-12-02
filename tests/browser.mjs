@@ -14,6 +14,8 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (!path.startsWith(base) || path.includes("..")) return res.writeHead(404).end();
+  // Vercel and others send index.html to the folder. The offline copy has to survive that.
+  if (path.endsWith("/index.html")) return res.writeHead(308, { location: path.slice(0, -10) }).end();
   const wanted = join(dist, path.slice(base.length)), file = [wanted, wanted + ".html", join(wanted, "index.html")].find((f) => existsSync(f) && statSync(f).isFile());
   res.writeHead(file ? 200 : 404, { "content-type": types[extname(file || ".html")] || "application/octet-stream" });
   createReadStream(file || join(dist, "404.html")).pipe(res);

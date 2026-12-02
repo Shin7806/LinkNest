@@ -2,9 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Dates are year-month-day.
 
-## Unreleased
+## 1.0.1 (2026-12-02)
 
+- Live at [the-linknest.vercel.app](https://the-linknest.vercel.app).
 - Clearer main page, with a box that takes a link straight into the save dialog.
+- Fixed: the app did not open offline on hosts that redirect `index.html`, such as Vercel.
 
 ## 1.0.0 (2026-12-02)
 

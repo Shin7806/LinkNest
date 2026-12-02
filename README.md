@@ -4,6 +4,8 @@
 
 <p align="center">A private library for video links, and the moments in them worth returning to.<br>Runs in your browser. No account, no server, no tracking.</p>
 
+<p align="center"><a href="https://the-linknest.vercel.app"><b>Open LinkNest</b></a></p>
+
 <p align="center">
   <a href="https://github.com/Shin7806/LinkNest/actions/workflows/ci.yml"><img src="https://github.com/Shin7806/LinkNest/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-d78b45" alt="MIT license"></a>
@@ -101,7 +103,9 @@ npm run preview    # serve the build at http://127.0.0.1:4173
 BASE_PATH=/your-repository/ npm run build
 ```
 
-The included [Pages workflow](.github/workflows/pages.yml) does this for you. In the repository settings, set Pages to deploy from GitHub Actions, then run "Deploy to GitHub Pages" from the Actions tab. It only runs when you start it.
+Set `SITE_URL` to the full address as well if you want pictures in link previews.
+
+[the-linknest.vercel.app](https://the-linknest.vercel.app) is deployed from `main` on every push.
 
 ## Google Drive (optional)
 

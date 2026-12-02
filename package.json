@@ -1,9 +1,9 @@
 {
   "name": "linknest",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
-  "homepage": "https://github.com/Shin7806/LinkNest#readme",
+  "homepage": "https://the-linknest.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Shin7806/LinkNest.git"

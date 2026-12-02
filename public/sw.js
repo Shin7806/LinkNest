@@ -2,10 +2,16 @@
 // cached here; video, thumbnail and provider requests always go to the network.
 // The build fills in the release name and the list of files.
 const CACHE = "linknest-dev", FILES = [];
-const SCOPE = new URL(self.registration.scope), SHELL = new URL("index.html", SCOPE).href;
+const SCOPE = new URL(self.registration.scope), SHELL = new URL("library", SCOPE).href;
+// Every address serves the same page. Browsers refuse a saved redirect as a page, so keep only what it led to.
+const saveShell = async (cache) => {
+  const page = await fetch(SHELL);
+  if (!page.ok) throw new Error("The page could not be saved for offline use.");
+  await cache.put(SHELL, new Response(await page.blob(), { headers: page.headers }));
+};
 
 self.addEventListener("install", (event) => event.waitUntil(
-  caches.open(CACHE).then((cache) => cache.addAll([SHELL, ...FILES.map((file) => new URL(file, SCOPE).href)])).then(() => self.skipWaiting()),
+  caches.open(CACHE).then((cache) => Promise.all([saveShell(cache), cache.addAll(FILES.map((file) => new URL(file, SCOPE).href))])).then(() => self.skipWaiting()),
 ));
 self.addEventListener("activate", (event) => event.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("linknest-") && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()),

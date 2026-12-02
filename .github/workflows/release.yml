@@ -1,0 +1,21 @@
+name: Release
+# Pushing a version tag publishes a GitHub release with that version's changelog entry.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the changelog entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          awk -v version="${TAG#v}" '/^## /{ found = ($2 == version); next } found' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no entry for ${TAG#v}"; exit 1; }
+          gh release create "$TAG" --title "LinkNest ${TAG#v}" --notes-file notes.md --verify-tag

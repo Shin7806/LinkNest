@@ -25,5 +25,6 @@ Run `npm run check` before opening a pull request. It runs the unit, component a
 1. Update the version in `package.json` with `npm version <version> --no-git-tag-version`, and add the changes to `CHANGELOG.md`.
 2. Run `npm run check`, then try saving, playing and restoring a backup in a browser.
 3. Merge to `main` and wait for CI.
-4. Tag it (`v1.2.3`), and publish a GitHub release with the changelog entry.
-5. Run "Deploy to GitHub Pages" from the Actions tab.
+4. Tag it: `git tag v1.2.3` then `git push origin v1.2.3`. The release page is written from the changelog.
+
+The site updates by itself when `main` changes.
