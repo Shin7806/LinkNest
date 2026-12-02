@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org). Dates are year-month-day.
 
+## Unreleased
+
+- Clearer main page, with a box that takes a link straight into the save dialog.
+
 ## 1.0.0 (2026-12-02)
 
 First public release.

@@ -50,11 +50,13 @@ try {
     const manifest = await (await fetch(site + "manifest.webmanifest")).json();
     for (const icon of manifest.icons) assert.equal((await fetch(new URL(icon.src, site))).status, 200, icon.src);
   });
-  await step("the main page loads its pictures and leads to the library", async () => {
+  await step("the main page loads its pictures, and a pasted link opens ready to save", async () => {
     const home = await open("");
     await until(home, "pictures", () => document.images.length > 1 && [...document.images].every((i) => i.complete && i.naturalWidth));
     for (const url of await home.$$eval("video", (all) => all.flatMap((v) => [v.poster, v.querySelector("source").src]))) assert.equal((await fetch(url)).status, 200, url);
     assert.equal(await home.$eval(".landing-hero a", (a) => a.href), site + "library");
+    await home.type("#try-link", "youtu.be/aqz-KE-bpKQ?t=95"); await press(home, "Save it");
+    await until(home, "the pasted link in the save dialog", () => document.querySelector("#video-links")?.value === "https://youtu.be/aqz-KE-bpKQ?t=95" && !location.hash);
     await home.close();
   });
   await step("pasting links on the page saves them, and another tab shows them", async () => {

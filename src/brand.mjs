@@ -4,7 +4,7 @@ export const brand = {
   lead: "Link",
   tail: "Nest",
   slug: "linknest",
-  tagline: "Keep the videos, and the moments, worth returning to.",
-  description: "A private library for video links. Save them, mark the moments that matter, and pick up where the good part starts.",
+  tagline: "Save a video link. Come back to the exact second.",
+  description: "LinkNest keeps your YouTube, Vimeo, Instagram and Drive videos in one library. Mark the parts you need, search for them later, and play from there.",
   repository: "https://github.com/Shin7806/LinkNest",
 };

@@ -21,6 +21,7 @@ const contentSecurityPolicy: Plugin = {
   apply: "build",
   transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: policy }, injectTo: "head-prepend" }],
 };
+const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/` : "");
 const manifest = JSON.stringify({
   name: brand.name,
   short_name: brand.name,
@@ -45,9 +46,9 @@ const naming: Plugin = {
     handler: (html) => ({
       html: html.replaceAll("%BRAND_DESCRIPTION%", brand.description).replaceAll("%BRAND%", brand.name),
       // Link previews need a full address, so they are added only when the build knows where it will live.
-      tags: process.env.SITE_URL ? [
-        { tag: "meta", attrs: { property: "og:url", content: process.env.SITE_URL }, injectTo: "head" as const },
-        { tag: "meta", attrs: { property: "og:image", content: process.env.SITE_URL + "social.png" }, injectTo: "head" as const },
+      tags: site ? [
+        { tag: "meta", attrs: { property: "og:url", content: site }, injectTo: "head" as const },
+        { tag: "meta", attrs: { property: "og:image", content: site + "social.png" }, injectTo: "head" as const },
         { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" }, injectTo: "head" as const },
       ] : [],
     }),

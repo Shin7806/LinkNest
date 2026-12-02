@@ -93,6 +93,8 @@ npm run preview    # serve the build at http://127.0.0.1:4173
 
 **At the root of a domain:** run `npm run build` and upload `dist/`.
 
+**On Vercel:** import the repository and deploy. [vercel.json](vercel.json) has the settings.
+
 **Under a path, such as GitHub Pages for a repository:** set the base path when building.
 
 ```sh
