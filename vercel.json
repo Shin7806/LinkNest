@@ -6,19 +6,6 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "linknest-lemon.vercel.app"
-        }
-      ],
-      "destination": "https://the-linknest.vercel.app/",
-      "permanent": false
-    }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",
