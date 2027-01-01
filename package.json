@@ -43,7 +43,7 @@
     "puppeteer-core": "^26.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "description": "A private, local-first library for video links, notes and moments",
